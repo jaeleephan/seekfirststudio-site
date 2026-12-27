@@ -87,8 +87,11 @@ var SF = {
     document.querySelectorAll('[data-embed]').forEach(function (box) {
       var a = box.querySelector('a');
       if (!a) return;
+      box.stopFilm = function () { if (!box.contains(a)) { box.innerHTML = ''; box.appendChild(a); } };
       a.addEventListener('click', function (e) {
         e.preventDefault();
+        /* one film at a time */
+        document.querySelectorAll('[data-embed]').forEach(function (o) { if (o !== box && o.stopFilm) o.stopFilm(); });
         box.innerHTML = '<iframe src="https://player.vimeo.com/video/' + box.getAttribute('data-embed') +
           '?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' +
           (box.getAttribute('data-title') || 'Video') + '"></iframe>';
