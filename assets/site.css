@@ -213,8 +213,9 @@ section{position:relative}
 .ig .mono{color:var(--mute);font-size:10px}
 .brands{margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:200px 1fr;gap:20px 40px;align-items:baseline}
 .brands .mono{color:var(--mute)}
-.brands ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px 40px}
-.brands li{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(1.05rem,1.8vw,1.45rem);color:var(--bone);opacity:.82}
+.brands ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px clamp(14px,1.7vw,24px)}
+.brands li{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(1rem,1.6vw,1.4rem);color:var(--bone);opacity:.82}
+@media (max-width:640px){.brands ul{column-gap:40px}}
 
 /* contact */
 .contact{border-top:1px solid var(--line)}
