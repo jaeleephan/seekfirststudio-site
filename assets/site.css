@@ -119,6 +119,7 @@ section{position:relative}
 .card{grid-column:span 4;min-width:0}
 .card.f1{grid-column:span 12}
 .card.f2,.card.f3{grid-column:span 6}
+.card.q{grid-column:span 3}
 .grid.filtered .card{grid-column:span 4}
 .thumb{position:relative;display:block;overflow:hidden;background:var(--raise);aspect-ratio:16/10;text-decoration:none;color:inherit}
 .f1 .thumb{aspect-ratio:21/9}
@@ -289,7 +290,7 @@ input::placeholder,textarea::placeholder{color:#6d685f}
   .card{grid-column:span 6}
   .card:not(.f1):not(.f2):not(.f3){grid-column:span 4}
   .card:not(.f1):not(.f2):not(.f3) .meta{flex-wrap:wrap;gap:8px 16px}
-  .grid.filtered .card:nth-child(n){grid-column:span 6}
+  .grid .card.q:not(.f1):not(.f2):not(.f3),.grid.filtered .card:nth-child(n){grid-column:span 6}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
@@ -309,7 +310,7 @@ input::placeholder,textarea::placeholder{color:#6d685f}
   .foot .legal{text-align:left}
 }
 @media (max-width:640px){
-  .card,.card.f2,.card.f3,.card:not(.f1):not(.f2):not(.f3),.grid.filtered .card:nth-child(n){grid-column:span 12}
+  .card,.card.f2,.card.f3,.card:not(.f1):not(.f2):not(.f3),.grid .card.q:not(.f1):not(.f2):not(.f3),.grid.filtered .card:nth-child(n){grid-column:span 12}
   .f1 .thumb{aspect-ratio:16/10}
   .steps{grid-template-columns:1fr}
   form{grid-template-columns:1fr}
